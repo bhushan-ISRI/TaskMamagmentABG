@@ -1,0 +1,18 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "22.16.0",
+    "sdksVersions": {},
+    "version": "1.21.1",
+    "libraryName": "task-managment-abg",
+    "libraryId": "62330749-dd0d-4859-83ed-d758dc24628e",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "TaskManagmentABG",
+    "solutionShortDescription": "TaskManagmentABG description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

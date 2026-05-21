@@ -1,0 +1,83 @@
+.glass-wrapper {
+  padding: 25px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.table-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.glass-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.glass-table th {
+  padding: 10px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.glass-table td {
+  padding: 10px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.glass-row:hover {
+  background: var(--hover);
+}
+
+.expand-arrow {
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.expand-row td {
+  padding: 0;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.expand-box {
+  padding: 15px;
+  background: var(--card);
+  border-left: 3px solid var(--accent);
+}
+
+.view-evidence-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.glass-filter {
+  width: 100%;
+  padding: 5px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.glass-pagination {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.loading-box {
+  text-align: center;
+  padding: 10px;
+}

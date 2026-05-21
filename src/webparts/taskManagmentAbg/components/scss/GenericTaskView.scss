@@ -1,0 +1,138 @@
+/* GenericTaskView.css - professional, PowerApps-like, responsive */
+
+/* root */
+.gtv-root {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1f2937;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* sticky top bar */
+.gtv-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: #ffffff;
+  padding: 8px 0;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #eef2f7;
+}
+
+/* topbar elements */
+.gtv-topbar { padding: 6px 8px; display:flex; align-items:center; gap:12px; }
+.gtv-tabs { display: flex; gap: 10px; align-items:center; }
+.gtv-tab {
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: #f8f9fa;
+  border: 1px solid #e6e9ef;
+  cursor: pointer;
+  font-weight: 600;
+}
+.gtv-tab.active {
+  background: #e8f0ff;
+  color: #0f4bb6;
+  border-color: #93c5fd;
+}
+
+/* title */
+.gtv-title { margin: 4px 0 14px 0; font-size: 20px; font-weight: 700; }
+
+/* skeleton */
+.gtv-skeleton { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
+.gtv-skel-line { height:12px; background:#eee; border-radius:6px; width:100%; }
+.gtv-skel-line.short { width:48%; }
+
+/* sections (no cards) */
+.gtv-section { margin-bottom: 18px; }
+.gtv-section-header {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding: 6px 0;
+  border-bottom: 1px solid #eef2f7;
+}
+.gtv-section-title { font-weight: 700; font-size: 16px; }
+
+/* section body uses responsive 2-column grid */
+.gtv-section-body {
+  padding: 14px 0 2px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 14px 36px;
+  align-items: start;
+}
+
+/* field label & value */
+.gtv-field-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6b7280;
+}
+.gtv-field-value {
+  margin-top: 6px;
+  font-size: 15px;
+  color: #111827;
+  font-weight: 600;
+}
+
+/* chips and badges */
+.gtv-chip {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-block;
+}
+.gtv-green { background: #d1fae5; color: #065f46; }
+.gtv-yellow { background: #fffbeb; color: #92400e; }
+.gtv-red { background: #fee2e2; color: #9f1239; }
+.gtv-blue { background: #dbeafe; color: #1e40af; }
+
+/* priority badges */
+.gtv-priority {
+  display:inline-block;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+}
+.gtv-pri-high { background:#ef4444; color:#fff; }
+.gtv-pri-medium { background:#f59e0b; color:#111827; }
+.gtv-pri-normal { background:#2563eb; color:#fff; }
+.gtv-pri-na { background:#6b7280; color:#fff; }
+.gtv-pri-neutral { background:#6b7280; color:#fff; }
+
+/* attachments */
+.gtv-attachment-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px;
+  border-radius:8px;
+  border: 1px solid #eef2f7;
+  background: #fff;
+}
+.gtv-attachment-left { display:flex; align-items:center; gap:12px; }
+.gtv-attachment-icon { width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:8px; background:#f7f9fb; }
+.gtv-attachment-name { font-weight:600; color:#0f172a; text-decoration:none; }
+.gtv-attachment-actions { display:flex; gap:8px; }
+
+/* responsiveness tweaks */
+@media (max-width: 640px) {
+  .gtv-section-body { grid-template-columns: 1fr; gap: 12px; }
+  .gtv-topbar { padding: 6px 6px; }
+}
+
+/* dark mode */
+.gtv-dark { background:#071024; color:#dbeafe; }
+.gtv-dark .gtv-section-header { border-bottom-color: rgba(255,255,255,0.06); }
+.gtv-dark .gtv-section-body { color: #dbeafe; }
+.gtv-dark .gtv-attachment-row { background: #071428; border-color: rgba(255,255,255,0.04); }
+
+/* print behaviour */
+@media print {
+  .no-print { display:none !important; }
+}

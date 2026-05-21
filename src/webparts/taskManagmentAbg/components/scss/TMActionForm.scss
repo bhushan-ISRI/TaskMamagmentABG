@@ -1,0 +1,116 @@
+/* ---------- FORM ROOT ---------- */
+.av-form {
+    max-width: 1200px;
+    margin: auto;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    color: #1f2937;
+}
+
+/* ---------- SECTION HEADER ---------- */
+.av-section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 14px 0;
+    border-bottom: 1px solid #e5e7eb;
+    cursor: pointer;
+}
+
+.av-section-header svg {
+    color: #374151;
+}
+
+.av-section-header .arrow {
+    margin-left: auto;
+    transition: transform .2s ease;
+}
+
+.av-section-header.collapsed .arrow {
+    transform: rotate(-90deg);
+}
+
+/* ---------- SECTION BODY ---------- */
+.av-section-body {
+    padding: 18px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px 40px;
+    animation: fadeIn .15s ease;
+}
+
+/* Smooth fade animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- FIELD ---------- */
+.av-field-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #52525b;
+}
+
+.av-field-value {
+    font-size: 15px;
+    margin-top: 3px;
+    color: #1f2937;
+    font-weight: 500;
+}
+
+/* ---------- ATTACHMENT BOX ---------- */
+.av-attachment {
+    padding: 10px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: #fafafa;
+    transition: .15s ease;
+}
+
+.av-attachment:hover {
+    background: #f0f0f0;
+    border-color: #d1d5db;
+}
+
+/* ---------- STATUS CHIPS ---------- */
+.av-chip {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 13px;
+    display: inline-block;
+}
+
+.av-chip.green { background: #d1fae5; color: #065f46; }
+.av-chip.yellow { background: #fef9c3; color: #92400e; }
+.av-chip.red { background: #fee2e2; color: #991b1b; }
+.av-chip.blue { background: #dbeafe; color: #1e40af; }
+
+/* ---------- TABS ---------- */
+.av-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.av-tab {
+    padding: 6px 14px;
+    border: 1px solid #d1d5db;
+    background: #f8f9fa;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.av-tab.active {
+    background: #e5efff;
+    border-color: #93c5fd;
+    color: #1d4ed8;
+}
+
+/* ---------- PRINT ---------- */
+@media print {
+    .no-print { display: none !important; }
+}

@@ -1,0 +1,40 @@
+.react-table-container {
+    width: 100%;
+    padding: 10px;
+}
+
+.filter-header {
+    width: 100%;
+    margin-bottom: 5px;
+
+    th {
+        padding: 5px;
+        font-size: 14px;
+        background: #fff;
+        font-weight: 600;
+    }
+
+    select {
+        width: 100%;
+        padding: 3px;
+        border-radius: 6px;
+    }
+}
+
+.excel-btn-wrapper {
+    text-align: right;
+    margin-bottom: 10px;
+}
+
+.excel-btn {
+    background: #d9534f;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+.excel-btn:hover {
+    opacity: 0.8;
+}

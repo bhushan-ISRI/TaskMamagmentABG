@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "task-managment-abg-client-side-solution",
+    "id": "62330749-dd0d-4859-83ed-d758dc24628e",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "TaskManagmentABG description"
+      },
+      "longDescription": {
+        "default": "TaskManagmentABG description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "task-managment-abg Feature",
+        "description": "The feature that activates elements of the task-managment-abg solution.",
+        "id": "9aa0ace4-f9f8-4dbb-aa53-39d4a55ff8b3",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/task-managment-abg.sppkg"
+  }
+}

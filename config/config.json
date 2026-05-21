@@ -1,0 +1,19 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "task-managment-abg-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/taskManagmentAbg/TaskManagmentAbgWebPart.js",
+          "manifest": "./src/webparts/taskManagmentAbg/TaskManagmentAbgWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "TaskManagmentAbgWebPartStrings": "lib/webparts/taskManagmentAbg/loc/{locale}.js",
+    "ControlStrings": "node_modules/@pnp/spfx-controls-react/lib/loc/{locale}.js"
+  }
+}

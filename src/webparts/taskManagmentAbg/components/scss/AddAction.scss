@@ -1,0 +1,326 @@
+.dashboardWrapper {
+  min-height: 100vh;
+  background:
+    linear-gradient(to bottom, #f7f8fc 0%, #eef1f7 100%);
+  padding: 30px;
+}
+
+/* =========================
+   TOP HEADER
+========================= */
+
+.topBanner {
+  background: linear-gradient(135deg, #b71c1c, #e53935);
+  border-radius: 18px;
+  padding: 18px 25px;   /* reduced height */
+  margin-bottom: 22px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  h1 {
+    margin: 0;
+    font-size: 28px;   /* slightly smaller */
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+}
+/* =========================
+   FORM CARD
+========================= */
+
+.formCard {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-radius: 26px;
+  padding: 38px;
+  box-shadow:
+    0 10px 40px rgba(15, 23, 42, 0.08),
+    0 2px 10px rgba(15, 23, 42, 0.04);
+
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+/* =========================
+   FORM LAYOUT
+========================= */
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+  margin-bottom: 30px;
+}
+
+.twoColumnSection {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+  margin-bottom: 30px;
+}
+
+.fullWidthSection {
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* =========================
+   MODERN FIELD BLOCKS
+========================= */
+
+.fieldCard {
+  background: linear-gradient(145deg, #ffffff, #fafbff);
+  border-radius: 20px;
+  padding: 22px;
+  border: 1px solid #edf0f7;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: rgba(198, 40, 40, 0.18);
+
+    box-shadow:
+      0 10px 30px rgba(15, 23, 42, 0.08),
+      0 4px 10px rgba(198, 40, 40, 0.08);
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(
+      90deg,
+      #c62828,
+      #ef5350
+    );
+  }
+}
+
+/* =========================
+   FOOTER BUTTONS
+========================= */
+
+.footerActions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 38px;
+  padding-top: 28px;
+  border-top: 1px solid #eceff5;
+}
+
+/* =========================
+   FLUENT UI MODERN STYLING
+========================= */
+
+:global {
+
+  /* LABEL */
+
+  .ms-Label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 10px;
+    letter-spacing: 0.3px;
+  }
+
+  /* INPUT + DROPDOWN */
+
+  .ms-TextField-fieldGroup,
+  .ms-Dropdown-title {
+    min-height: 54px;
+    border-radius: 14px !important;
+    border: 1px solid #e3e8f2 !important;
+    background: #ffffff !important;
+
+    transition: all 0.25s ease;
+
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+
+    &:hover {
+      border-color: #c62828 !important;
+      background: #fffdfd !important;
+    }
+
+    &:focus-within {
+      border-color: #c62828 !important;
+
+      box-shadow:
+        0 0 0 4px rgba(198, 40, 40, 0.10),
+        0 4px 12px rgba(198, 40, 40, 0.10);
+    }
+  }
+
+  /* DROPDOWN */
+
+  .ms-Dropdown-title {
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* INPUT TEXT */
+
+  .ms-TextField-field {
+    padding: 14px 16px !important;
+    font-size: 14px;
+    border-radius: 14px;
+    color: #111827;
+  }
+
+  textarea.ms-TextField-field {
+    line-height: 1.8;
+    resize: vertical;
+    min-height: 140px;
+    padding-top: 16px !important;
+  }
+
+  /* READONLY FIELD */
+
+  .is-disabled .ms-TextField-fieldGroup {
+    background: #f5f7fb !important;
+    border-color: #e5e7eb !important;
+  }
+
+  /* PRIMARY BUTTON */
+
+  .ms-Button--primary {
+    min-width: 180px;
+    height: 50px;
+    border-radius: 14px;
+    border: none !important;
+
+    background: linear-gradient(
+      135deg,
+      #c62828,
+      #ef5350
+    ) !important;
+
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+
+    transition: all 0.28s ease;
+
+    box-shadow: 0 8px 20px rgba(198, 40, 40, 0.22);
+
+    &:hover {
+      transform: translateY(-2px);
+
+      background: linear-gradient(
+        135deg,
+        #b71c1c,
+        #e53935
+      ) !important;
+
+      box-shadow: 0 12px 24px rgba(198, 40, 40, 0.32);
+    }
+  }
+
+  /* DEFAULT BUTTON */
+
+  
+.ms-Button--default {
+  min-width: 160px;
+  height: 50px;
+  border-radius: 16px;
+
+  border: 1px solid #d9dee8 !important;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f8fafc 100%
+  ) !important;
+
+  color: #374151 !important;
+
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  position: relative;
+  overflow: hidden;
+
+  transition: all 0.28s ease;
+
+  box-shadow:
+    0 4px 12px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  &:hover {
+    transform: translateY(-3px);
+
+    border-color: #c62828 !important;
+
+    color: #c62828 !important;
+
+    background: linear-gradient(
+      180deg,
+      #fffefe 0%,
+      #fff1f1 100%
+    ) !important;
+
+    box-shadow:
+      0 10px 24px rgba(198, 40, 40, 0.14),
+      0 2px 6px rgba(198, 40, 40, 0.08);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  .ms-Button-label {
+    font-weight: 700;
+  }
+}
+
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+  .dashboardWrapper {
+    padding: 18px;
+  }
+
+  .topBanner {
+    padding: 24px;
+
+    h1 {
+      font-size: 28px;
+    }
+  }
+
+  .formCard {
+    padding: 24px;
+    border-radius: 22px;
+  }
+
+  .formGrid,
+  .twoColumnSection {
+    grid-template-columns: 1fr;
+  }
+
+  .footerActions {
+    flex-direction: column;
+    align-items: stretch;
+
+    .ms-Button {
+      width: 100%;
+    }
+  }
+} 

@@ -1,0 +1,202 @@
+/* =========================================================
+   GLOBAL VARIABLES
+=========================================================*/
+:root {
+  --bg: #0a0a1a;
+  --card-bg: rgba(255, 255, 255, 0.12);
+  --text: #ffffff;
+  --glass-border: rgba(255, 255, 255, 0.25);
+}
+
+[data-theme="light"] {
+  --bg: #f5f6ff;
+  --card-bg: rgba(255, 255, 255, 0.55);
+  --text: #0a0a1a;
+  --glass-border: rgba(0, 0, 0, 0.25);
+}
+
+/* =========================================================
+   WRAPPER
+=========================================================*/
+.am-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px 50px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+}
+
+/* HEADER */
+.pageHeaderCenter {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.pageHeaderText {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* BUTTON ROW */
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: center;
+  margin-bottom: 5px;
+}
+
+.am-card {
+  padding: 8px;
+  border-radius: 5px;
+  background-color: #af1e23;
+  color: #fff;
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  text-align: center;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.am-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* TABS */
+// .tabsHeader {
+//   display: flex;
+//   justify-content: center;
+//   flex-wrap: wrap;
+//   gap: 16px;
+//   margin-bottom: 20px;
+// }
+
+// .tabBtn {
+//   padding: 10px 24px;
+//   border-radius: 14px;
+//   background: var(--card-bg);
+//   border: 1px solid var(--glass-border);
+//   color: var(--text);
+//   font-weight: 600;
+//   cursor: pointer;
+//   transition: all 0.25s ease;
+// }
+
+// .tabBtn.active {
+//   background: linear-gradient(120deg, black, grey);
+//   color: #fff;
+//   border: 1px solid #fff;
+//   box-shadow: 0 8px 20px rgba(255,255,255,0.25);
+// }
+
+// .tabBtn:hover {
+//   transform: scale(1.05);
+// }
+
+/* TAB CONTENT */
+// .tabContent {
+//   background: var(--card-bg);
+//   backdrop-filter: blur(20px);
+//   border: 1px solid var(--glass-border);
+//   border-radius: 18px;
+//   padding: 24px;
+//   box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+//   overflow-x: auto;
+// }
+
+// /* Optional scrollbar for tables */
+// .tabContent::-webkit-scrollbar {
+//   height: 6px;
+// }
+
+// .tabContent::-webkit-scrollbar-thumb {
+//   background: rgba(255,255,255,0.3);
+//   border-radius: 3px;
+// }
+
+// .tabContent::-webkit-scrollbar-track {
+//   background: transparent;
+// }
+
+
+
+
+/* -----------------------------------------
+   FANCY TABS (like screenshot)
+------------------------------------------ */
+
+.fancyTabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 0px;
+  position: relative;
+}
+
+.fancyTab {
+  padding: 10px 25px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+  margin-right: 1px;
+  /* overlap */
+  background: #c4c4c4;
+  color: #000;
+  transition: 0.25s ease-in-out;
+  // box-shadow: 0px -2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ACTIVE TAB */
+.fancyTab.active {
+  background: #af1e23;
+  color: #fff;
+  z-index: 10;
+  box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
+}
+
+/* COLOR DIFFERENCE — like screenshot */
+.fancyTab {
+
+  background-color: #ebe8e8;
+  color: #000;
+}
+
+/* Tab Content Container */
+.tabContent {
+  background: #fff;
+  // border-radius: 0 15px 15px 15px;
+  box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+}
+
+.glass-table thead th {
+  background-color: #af1e23;
+  color: #fff;
+}
+
+.glass-table2 thead tr:first-child th {
+  background-color: #af1e23;
+  color: #fff;
+}
+
+.btn-danger {
+  background-color: #af1e23 !important;
+  color: #fff !important;
+}
+.pending-table thead tr:first-child th {
+  background-color: #af1e23;
+  color: #fff;
+  white-space: nowrap;
+  padding: 0.5rem;
+}
+.pending-table thead tr:nth-child(2) th {
+  padding: 0.5rem;
+}
+
+.pending-table tbody tr td{
+  padding: 0.5rem;
+}
+

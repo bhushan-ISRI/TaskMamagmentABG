@@ -1,0 +1,248 @@
+.nr-glass-wrapper {
+  padding: 20px;
+  background: var(--bg);
+  color: var(--text);
+  animation: fadeIn 0.4s ease;
+}
+
+.nr-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+
+  h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .ms-Button {
+    background: var(--accent) !important;
+    color: #fff !important;
+    border-radius: 10px;
+    padding: 8px 18px;
+  }
+}
+
+/* FILTER BAR */
+.nr-filters {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(5, 1fr);
+  margin-bottom: 10px;
+  padding: 5px;
+}
+
+.glass {
+  background: var(--card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+/* GLASS TABLE */
+.table-glass-wrapper {
+  padding: 0px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+}
+
+.glass-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+.glass-table th {
+  background: rgba(255, 255, 255, 0.18);
+  padding: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.glass-table td {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 12px;
+  transition: background 0.3s ease;
+}
+
+// .glass-table tr {
+//   transition: 0.25s ease;
+// }
+
+// .glass-table tr:hover {
+//   transform: translateX(6px) scale(1.02);
+//   background: var(--hover);
+// }
+
+.glass-table tr.selected td {
+  // background: rgba(var(--accent), 0.3) !important;
+  // box-shadow: inset 0 0 12px var(--accent);
+  background-color: #eeeeee;
+}
+
+/* VIEW ICON */
+.view-icon {
+  font-size: 20px;
+  color: var(--accent);
+  cursor: pointer;
+  transition: 0.25s ease;
+
+  &:hover {
+    transform: scale(1.15);
+  }
+}
+
+/* PAGINATION */
+.nr-pagination {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+
+  button {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.25s;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  span {
+    font-weight: 600;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Expand panel / shared table styles (RejectedTasks) */
+.expand-panel {
+  width: 98%;
+  margin: 10px auto;
+  padding: 18px;
+  background: var(--card);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  animation: fadeIn 0.18s ease-out;
+}
+
+.expand-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.detail-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.detail-item strong {
+  width: 220px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.detail-val {
+  flex: 1;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.view-evidence-btn {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: var(--accent);
+  color: white;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.view-evidence-btn:hover {
+  opacity: 0.95;
+}
+
+.table-glass-wrapper {
+  margin-top: 8px;
+}
+
+/* Row click/hover */
+.click-row {
+  cursor: pointer;
+}
+
+.click-row:hover {
+  background: var(--hover);
+}
+
+/* Expand row styling */
+.expand-row td {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+/* Filters small adjustments */
+.nr-filters .ms-Dropdown {
+  min-width: 180px;
+}
+
+/* Pagination buttons same look */
+.nr-pagination button {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #000 !important;
+}
+
+.nr-pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.table-glass-wrapper {
+  width: 99.99%;
+  overflow-x: auto;
+}

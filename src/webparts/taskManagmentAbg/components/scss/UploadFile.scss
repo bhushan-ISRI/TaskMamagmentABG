@@ -1,0 +1,208 @@
+/* ----------------------------------------------------
+   CLEAN CORPORATE THEME (NO ANIMATIONS, NO GRADIENTS)
+----------------------------------------------------- */
+
+/* Basic Theme */
+:root {
+  --bg: #ffffff;
+  --text: #1f2937;
+  --card-bg: #f8fafc;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+
+  --accent: #2563eb;   /* Blue */
+  --success: #059669;  /* Green */
+
+  --error-bg: #fef2f2;
+  --error-border: #fecaca;
+}
+
+/* Main Wrapper */
+.excel-wrapper {
+  min-height: 100vh;
+  padding: 36px 28px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Poppins", sans-serif;
+}
+
+/* Header */
+.excel-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.excel-header h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text);
+}
+
+/* Card Wrapper */
+.excel-card {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px;
+}
+
+/* File Input */
+.file-input input[type="file"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: white;
+  font-size: 14px;
+  color: var(--text);
+}
+
+/* Buttons Row */
+.excel-btn-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.excel-btn {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+/* Primary Button */
+.excel-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.excel-btn.primary:hover {
+  filter: brightness(0.92);
+}
+
+/* Success Button */
+.excel-btn.success {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+.excel-btn.success:hover {
+  filter: brightness(0.92);
+}
+
+/* Disabled Button */
+.excel-btn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Status Text */
+.excel-btn-row > div {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Error Box */
+.error-box {
+  margin-top: 18px;
+  padding: 12px;
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: 8px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* Row Summary */
+.row-summary {
+  margin-top: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Invalid Preview */
+.invalid-preview {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 8px;
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* Table Wrapper */
+.excel-table-wrapper {
+  margin-top: 18px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: white;
+  border: 1px solid var(--border);
+  padding: 12px;
+}
+
+/* Table */
+.table-glass {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+.table-glass th,
+.table-glass td {
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 14px;
+  color: var(--text);
+  border-bottom: 1px solid #f1f3f6;
+}
+
+.table-glass thead th {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.table-glass tbody tr:hover {
+  background: #f9fafb;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .excel-card { padding: 16px; }
+  .excel-header h2 { font-size: 22px; }
+  .table-glass { min-width: 600px; }
+}
+/* Back Button */
+.back-btn-wrapper {
+  margin-bottom: 18px;
+}
+
+.back-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: #e5e7eb;
+  color: #1f2937;
+  border: 1px solid #d1d5db;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.back-btn:hover {
+  background: #d1d5db;
+}
