@@ -11,6 +11,8 @@ import * as XLSX from "xlsx";
 import { loadStyles } from "@microsoft/load-themed-styles";
 import { ITaskManagmentAbgProps } from "../../ITaskManagmentAbgProps";
 import { useHistory } from "react-router-dom";
+import { SPHttpClient } from "@microsoft/sp-http";
+
 declare const _spPageContextInfo: any;
 
 // Load bootstrap (SPFx-friendly)
@@ -430,25 +432,38 @@ export const PendingTasksReact: React.FC<ITaskManagmentAbgProps> = (props) => {
 
     try {
       setLoading(true);
-      for (const id of selectedIds) {
-        const itemUrl = `${siteUrl}/_api/web/lists/GetByTitle('GenericTasks')/Items(${id})`;
-        const res = await fetch(itemUrl, {
-          method: "POST",
-          headers: {
-            Accept: "application/json;odata=verbose",
-            "Content-Type": "application/json;odata=verbose",
-            "X-HTTP-Method": "MERGE",
-            "If-Match": "*",
-          },
-          body: JSON.stringify({
-            ActionOwnerStatus: newStatus,
-          }),
-        });
-        if (!res.ok) {
-          const txt = await res.text();
-          console.warn(`Failed update ${id}`, res.status, txt);
-        }
+      
+for (const id of selectedIds) {
+  const itemUrl = `${siteUrl}/_api/web/lists/GetByTitle('GenericTasks')/Items(${id})`;
+
+  try {
+    const res = await props.context.spHttpClient.post(
+      itemUrl,
+      SPHttpClient.configurations.v1,
+      {
+        headers: {
+          Accept: "application/json;odata=nometadata",
+          "Content-Type": "application/json;odata=nometadata",
+          "IF-MATCH": "*",
+          "X-HTTP-Method": "MERGE",
+        },
+        body: JSON.stringify({
+          ActionOwnerStatus: newStatus,
+        }),
       }
+    );
+
+    if (!res.ok) {
+      const errorText = await res.text();
+      console.error(`Failed to update item ${id}:`, res.status, errorText);
+    } else {
+      console.log(`Item ${id} updated successfully`);
+    }
+  } catch (error) {
+    console.error(`Error updating item ${id}:`, error);
+  }
+}
+
       await fetchAllItems("GenericTasks");
       alert(`Updated ${selectedIds.length} item(s) to ${newStatus}`);
     } catch (e) {

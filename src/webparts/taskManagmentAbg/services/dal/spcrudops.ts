@@ -102,11 +102,29 @@ export default async function SPCRUDOPS(): Promise<ISPCRUDOPS> {
     return result;
   };
 
-  const updateData = async (listName: string, itemId: number, data: any, props: ITaskManagmentAbgProps) => {
-    const sp = getSp(props);
-    const result = await sp.web.lists.getByTitle(listName).items.getById(itemId).update(data);
-    return result;
-  };
+ const updateData = async (
+    listName: string,
+    itemId: number,
+    data: any,
+    props: ITaskManagmentAbgProps
+) => {
+    try {
+        const sp = getSp(props);
+
+        const result = await sp.web.lists
+            .getByTitle(listName)
+            .items.getById(itemId)
+            .update(data);
+
+        console.log(`Item ${itemId} updated successfully`, result);
+
+        return result;
+
+    } catch (error) {
+        console.error(`Error updating ${listName}, Item ID: ${itemId}`, error);
+        throw error;
+    }
+};
 
   const deleteData = async (listName: string, itemId: number, props: ITaskManagmentAbgProps) => {
     const sp = getSp(props);

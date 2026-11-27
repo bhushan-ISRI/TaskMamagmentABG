@@ -44,7 +44,7 @@ export const ValidatedTable = (props: ITaskManagmentAbgProps) => {
     useEffect(() => {
             const useid = props.context.pageContext.legacyPageContext.userId;
         actSubTypeMaster()
-            .getGenericActions(
+            .getGenericTasks(
                 `ID,ParticularsAndDetails,ActionDescription,TaskDescription,
                 TaskOwner/Title,ActionOwner/Title,
                 ActionType/ActionType,ActionSubType/ActionSubType,

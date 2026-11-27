@@ -6,6 +6,7 @@ import { useHistory } from "react-router-dom";
 import actSubTypeMaster from "../../../services/bal/ActSubType";
 import "../../scss/NotReleasedTable.scss";
 import { ITaskManagmentAbgProps } from "../../ITaskManagmentAbgProps";
+import { SPHttpClient } from "@microsoft/sp-http";
 
 export const RendingForValidationTable = (props: ITaskManagmentAbgProps) => {
     const History = useHistory();
@@ -64,7 +65,7 @@ export const RendingForValidationTable = (props: ITaskManagmentAbgProps) => {
     // ---------- LOAD DATA ----------
     const loadData = () => {
         setLoading(true);
-    const useid = props.context.pageContext.legacyPageContext.userId;
+        const useid = props.context.pageContext.legacyPageContext.userId;
         actSubTypeMaster()
             .getGenericTasks(
                 `ID,ActionTaken,ParticularsAndDetails,ActionDescription,TaskDescription,
@@ -72,7 +73,7 @@ export const RendingForValidationTable = (props: ITaskManagmentAbgProps) => {
                  ActionType/ActionType,ActionSubType/ActionSubType,
                  RelatedStandard/Standard,TypeOfAction/TypeOfAction,AttachmentFiles`,
                 `ActionType,ActionSubType,RelatedStandard,TypeOfAction,ActionOwner,TaskOwner,AttachmentFiles`,
-                `ActionOwnerStatus eq 'Approved' and ActionMasterStatus eq 'PendingForValidation' and ActionMaster eq ${useid} `,
+                `ActionOwnerStatus eq 'Approved' and ActionMasterStatus ne'Validated' and ActionMaster eq ${useid} `,
                 { column: "Id", isAscending: false },
                 5000,
                 props
@@ -122,11 +123,46 @@ export const RendingForValidationTable = (props: ITaskManagmentAbgProps) => {
 
     // ---------- VALIDATE ----------
     const handleValidate = async () => {
-        for (const id of selectedIds) {
-            await actSubTypeMaster().updateGenericTask(id, "Validated", "", props);
+        try {
+            for (const id of selectedIds) {
+                const siteUrl = props.context.pageContext.web.absoluteUrl;
+
+                const itemUrl = `${siteUrl}/_api/web/lists/GetByTitle('GenericTasks')/items(${id})`;
+
+                const response = await props.context.spHttpClient.post(
+                    itemUrl,
+                    SPHttpClient.configurations.v1,
+                    {
+                        headers: {
+                            Accept: "application/json;odata=nometadata",
+                            "Content-Type": "application/json;odata=nometadata",
+                            "IF-MATCH": "*",
+                            "X-HTTP-Method": "MERGE"
+                        },
+                        body: JSON.stringify({
+                            ActionMasterStatus: "Validated"
+                        })
+                    }
+                );
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+
+                    throw new Error(
+                        `Item ${id} update failed: ${response.status} - ${errorText}`
+                    );
+                }
+
+                return true;
+            }
+
+            alert("Validated Successfully");
+            await loadData();
+
+        } catch (error) {
+            console.error("Validation error:", error);
+            alert("Failed to validate tasks. Check console for details.");
         }
-        alert("Validated Successfully");
-        loadData();
     };
 
     // ---------- REJECT ----------
@@ -154,7 +190,7 @@ export const RendingForValidationTable = (props: ITaskManagmentAbgProps) => {
                 "--hover": theme.semanticColors.listItemBackgroundHovered,
             } as React.CSSProperties}
         >
-            
+
 
             <div className="nr-header"><h2>Pending for Validation</h2></div>
 
